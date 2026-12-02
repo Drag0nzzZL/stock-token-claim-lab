@@ -1,0 +1,101 @@
+{
+  "metadata": {
+    "product_id": "NOTE-H",
+    "claim_against": "Note issuer",
+    "claim_rank": "unsecured",
+    "holder_interest": "Unsecured debt of the note issuer",
+    "hedge_owner": "Note issuer",
+    "custody": "Issuer hedge at third-party custodian",
+    "settlement": "cash_only",
+    "governing_laws": [
+      "New York (note)",
+      "England and Wales (custody)"
+    ],
+    "as_of": "2026-12-01"
+  },
+  "holder_facts": {
+    "holder_on_underlying_share_register": false,
+    "holder_has_entitlement_in_held_shares": false,
+    "holder_owns_separate_stock_linked_security": true,
+    "holder_is_party_to_single_stock_swap": false
+  },
+  "rubric_terms": {
+    "redemption": {
+      "status": "confirmed",
+      "anchors": [
+        "issuer_may_suspend"
+      ]
+    },
+    "dividend": {
+      "status": "confirmed",
+      "anchors": [
+        "formula_pass_through"
+      ]
+    },
+    "intermediary_failure": {
+      "status": "confirmed",
+      "anchors": [
+        "unsecured_estate_claim"
+      ]
+    },
+    "jurisdiction": {
+      "status": "confirmed",
+      "anchors": [
+        "documented_cross_border_route"
+      ]
+    },
+    "transfer": {
+      "status": "confirmed",
+      "anchors": [
+        "approved_wallets"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "ref": "H.1",
+      "terms": "The institution holds an unsecured note. The note issuer owes the holder cash linked to the reference stock. The issuer owns the hedge shares at an independent custodian. The holder has no right to those shares or a security interest in them.",
+      "supports": [
+        "/primary_claim",
+        "/claim_against",
+        "/claim_rank",
+        "/holder_interest",
+        "/hedge_owner",
+        "/custody",
+        "/risk_scores/intermediary_failure"
+      ]
+    },
+    {
+      "ref": "H.2",
+      "terms": "The issuer settles in cash and may suspend redemption if its custodian freezes hedge assets.",
+      "supports": [
+        "/settlement",
+        "/risk_scores/redemption"
+      ]
+    },
+    {
+      "ref": "H.3",
+      "terms": "The cash settlement formula credits declared dividends at the stated contractual rate.",
+      "supports": [
+        "/dividend",
+        "/risk_scores/dividend"
+      ]
+    },
+    {
+      "ref": "H.4",
+      "terms": "The assumed note is subject to New York law. The separate custody agreement is subject to the law of England and Wales. The hypothetical record identifies the forum and filing route for each contract.",
+      "supports": [
+        "/governing_laws",
+        "/risk_scores/jurisdiction"
+      ]
+    },
+    {
+      "ref": "H.5",
+      "terms": "The holder may transfer the note only to an approved wallet. Once approved, a wallet needs no fresh transfer consent.",
+      "supports": [
+        "/transfer",
+        "/risk_scores/transfer"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Institutional review record for tokenized equity exposure",
+  "description": "Group 15 analytical screening prototype. Assign the primary class from the enforceable holder claim. Record the hedge, payout and recourse separately. For each dimension, use the highest applicable rubric level. Request legal review when a score is 3, a score is unknown or classification is unresolved. The grades express review priority and have no statistical calibration. NOTE-H and its terms are fictional.",
+  "type": "object",
+  "properties": {
+    "product_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "primary_claim": {
+      "type": "string",
+      "enum": [
+        "direct_share",
+        "custodial_entitlement",
+        "linked_security",
+        "security_based_swap",
+        "unresolved"
+      ]
+    },
+    "claim_against": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_rank": {
+      "type": "string",
+      "enum": [
+        "equity",
+        "entitlement",
+        "secured",
+        "unsecured",
+        "contract_specific",
+        "unknown"
+      ]
+    },
+    "holder_interest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hedge_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "custody": {
+      "type": "string",
+      "minLength": 1
+    },
+    "settlement": {
+      "type": "string",
+      "enum": [
+        "cash_only",
+        "share_delivery",
+        "elective",
+        "not_applicable",
+        "unknown"
+      ]
+    },
+    "dividend": {
+      "type": "string",
+      "enum": [
+        "shareholder_right",
+        "formula_pass_through",
+        "optional_or_excluded",
+        "unknown"
+      ]
+    },
+    "transfer": {
+      "type": "string",
+      "enum": [
+        "unrestricted",
+        "approved_wallets",
+        "consent_per_transfer",
+        "unknown"
+      ]
+    },
+    "governing_laws": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "risk_scores": {
+      "type": "object",
+      "properties": {
+        "redemption": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 3,
+          "description": "Redemption. 1 = On demand. 2 = Fixed windows. 3 = Issuer can suspend. Use null if material terms are missing or conflicting."
+        },
+        "dividend": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 3,
+          "description": "Dividends. 1 = Shareholder right. 2 = Formula pass-through. 3 = Optional or excluded. Use null if material terms are missing or conflicting."
+        },
+        "intermediary_failure": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 3,
+          "description": "Intermediary failure. 1 = Direct share register. 2 = Claim on segregated assets. 3 = Unsecured estate claim. Use null if material terms are missing or conflicting."
+        },
+        "jurisdiction": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 3,
+          "description": "Jurisdiction. 1 = One legal regime. 2 = Cross-border route documented. 3 = Conflicting claims unresolved. Use null if material terms are missing or conflicting."
+        },
+        "transfer": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 3,
+          "description": "Transfers. 1 = Unrestricted. 2 = Approved wallets only. 3 = Consent for each transfer. Use null if material terms are missing or conflicting."
+        }
+      },
+      "required": [
+        "redemption",
+        "dividend",
+        "intermediary_failure",
+        "jurisdiction",
+        "transfer"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "string",
+      "enum": [
+        "standard_review",
+        "escalate"
+      ]
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "terms": {
+            "type": "string",
+            "minLength": 1
+          },
+          "supports": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^/[^/].*"
+            },
+            "description": "JSON Pointers to the record fields supported by this clause."
+          }
+        },
+        "required": [
+          "ref",
+          "terms",
+          "supports"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "product_id",
+    "primary_claim",
+    "claim_against",
+    "claim_rank",
+    "holder_interest",
+    "hedge_owner",
+    "custody",
+    "settlement",
+    "dividend",
+    "transfer",
+    "governing_laws",
+    "risk_scores",
+    "review",
+    "as_of",
+    "schema_version",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "anyOf": [
+      {
+        "properties": {
+          "primary_claim": {
+            "const": "unresolved"
+          }
+        }
+      },
+      {
+        "properties": {
+          "risk_scores": {
+            "properties": {
+              "redemption": {
+                "enum": [
+                  3,
+                  null
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "properties": {
+          "risk_scores": {
+            "properties": {
+              "dividend": {
+                "enum": [
+                  3,
+                  null
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "properties": {
+          "risk_scores": {
+            "properties": {
+              "intermediary_failure": {
+                "enum": [
+                  3,
+                  null
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "properties": {
+          "risk_scores": {
+            "properties": {
+              "jurisdiction": {
+                "enum": [
+                  3,
+                  null
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "properties": {
+          "risk_scores": {
+            "properties": {
+              "transfer": {
+                "enum": [
+                  3,
+                  null
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "then": {
+    "properties": {
+      "review": {
+        "const": "escalate"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "review": {
+        "const": "standard_review"
+      }
+    }
+  },
+  "examples": [
+    {
+      "product_id": "NOTE-H",
+      "primary_claim": "linked_security",
+      "claim_against": "Note issuer",
+      "claim_rank": "unsecured",
+      "holder_interest": "Unsecured debt of the note issuer",
+      "hedge_owner": "Note issuer",
+      "custody": "Issuer hedge at third-party custodian",
+      "settlement": "cash_only",
+      "dividend": "formula_pass_through",
+      "transfer": "approved_wallets",
+      "governing_laws": [
+        "New York (note)",
+        "England and Wales (custody)"
+      ],
+      "risk_scores": {
+        "redemption": 3,
+        "dividend": 2,
+        "intermediary_failure": 3,
+        "jurisdiction": 2,
+        "transfer": 2
+      },
+      "review": "escalate",
+      "as_of": "2026-12-01",
+      "schema_version": "1.0",
+      "evidence": [
+        {
+          "ref": "H.1",
+          "terms": "The institution holds an unsecured note. The note issuer owes the holder cash linked to the reference stock. The issuer owns the hedge shares at an independent custodian. The holder has no right to those shares or a security interest in them.",
+          "supports": [
+            "/primary_claim",
+            "/claim_against",
+            "/claim_rank",
+            "/holder_interest",
+            "/hedge_owner",
+            "/custody",
+            "/risk_scores/intermediary_failure"
+          ]
+        },
+        {
+          "ref": "H.2",
+          "terms": "The issuer settles in cash and may suspend redemption if its custodian freezes hedge assets.",
+          "supports": [
+            "/settlement",
+            "/risk_scores/redemption"
+          ]
+        },
+        {
+          "ref": "H.3",
+          "terms": "The cash settlement formula credits declared dividends at the stated contractual rate.",
+          "supports": [
+            "/dividend",
+            "/risk_scores/dividend"
+          ]
+        },
+        {
+          "ref": "H.4",
+          "terms": "The assumed note is subject to New York law. The separate custody agreement is subject to the law of England and Wales. The hypothetical record identifies the forum and filing route for each contract.",
+          "supports": [
+            "/governing_laws",
+            "/risk_scores/jurisdiction"
+          ]
+        },
+        {
+          "ref": "H.5",
+          "terms": "The holder may transfer the note only to an approved wallet. Once approved, a wallet needs no fresh transfer consent.",
+          "supports": [
+            "/transfer",
+            "/risk_scores/transfer"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+path,claim_due_usd,settlement_day,received_day0_usd,received_day30_usd,day30_cash_gap_usd,eventual_cash_usd,final_principal_loss_usd,annual_discount_rate,pv_shortfall_usd
+No failure,100000.00,0,100000.00,100000.00,0.00,100000.00,0.00,0.05,0.00
+Custodian failure,100000.00,30,0.00,100000.00,0.00,100000.00,0.00,0.05,400.21
+Note issuer failure,100000.00,,0.00,,,40000.00,60000.00,0.05,

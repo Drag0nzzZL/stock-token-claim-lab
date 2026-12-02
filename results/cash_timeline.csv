@@ -1,0 +1,13 @@
+path,horizon_day,cumulative_cash_usd,cash_gap_usd
+No failure,0,100000.00,0.00
+No failure,30,100000.00,0.00
+No failure,180,100000.00,0.00
+No failure,365,100000.00,0.00
+Custodian failure,0,0.00,100000.00
+Custodian failure,30,100000.00,0.00
+Custodian failure,180,100000.00,0.00
+Custodian failure,365,100000.00,0.00
+Note issuer failure,0,0.00,100000.00
+Note issuer failure,30,,
+Note issuer failure,180,,
+Note issuer failure,365,,

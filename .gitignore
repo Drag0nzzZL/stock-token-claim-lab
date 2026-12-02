@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+registry/out/
+registry/cache/
+build/
+broadcast/
+.env
